@@ -1,0 +1,20 @@
+# Dependencies & Build Outputs
+node_modules/
+frontend/dist/
+build/bin/
+dist/
+
+# Logs & Temp
+*.log
+*.tmp
+*.bak
+.DS_Store
+coverage.out
+
+# Secrets & Local Env
+.env
+.env.*
+.private/
+*.db
+*.sqlite
+*.sqlite3

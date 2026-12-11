@@ -1,0 +1,25 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "QingDB",
+  "outputfilename": "QingDB",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "bindings": {
+    "ts_generation": {
+      "outputType": "interfaces"
+    }
+  },
+  "info": {
+    "companyName": "QingDB Studio",
+    "productName": "QingDB",
+    "productVersion": "0.5.2",
+    "copyright": "Copyright © 2026 QingDB",
+    "comments": "QingDB 轻库 - 轻量级原生桌面数据库客户端"
+  },
+  "author": {
+    "name": "QingDB",
+    "email": ""
+  }
+}
