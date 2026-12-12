@@ -148,3 +148,33 @@ test('inspector DDL panel renders full SQL without truncation and provides bidir
   assert.equal(ddlCode.get('flex'), '1')
   assert.equal(ddlCode.get('min-height'), '200px')
 })
+
+test('SQL editor active line never obscures CodeMirror selection layer', () => {
+  const light = declarations('[data-theme="light"]')
+  const dark = declarations('[data-theme="dark"]')
+  for (const token of [
+    '--editor-active-line',
+    '--editor-active-line-gutter',
+    '--editor-selection',
+    '--editor-selection-unfocused',
+  ]) {
+    assert.ok(light.has(token), `light theme missing ${token}`)
+    assert.ok(dark.has(token), `dark theme missing ${token}`)
+  }
+
+  const alphaColor = /rgba?\([^)]*\/|rgba\(|#[0-9a-f]{8}/i
+  assert.match(light.get('--editor-active-line'), alphaColor)
+  assert.match(dark.get('--editor-active-line'), alphaColor)
+
+  assert.equal(declarations('.editor-host .cm-editor .cm-activeLine').get('background'), 'var(--editor-active-line)')
+  assert.equal(declarations('.editor-host .cm-editor .cm-activeLineGutter').get('background'), 'var(--editor-active-line-gutter)')
+  assert.equal(
+    declarations('.editor-host .cm-editor:has(.cm-selectionBackground) .cm-activeLine').get('background'),
+    'transparent'
+  )
+  assert.equal(declarations('.editor-host .cm-editor .cm-selectionBackground').get('background'), 'var(--editor-selection-unfocused)')
+  assert.equal(
+    declarations('.editor-host .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground').get('background'),
+    'var(--editor-selection)'
+  )
+})

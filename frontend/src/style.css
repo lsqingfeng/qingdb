@@ -52,7 +52,10 @@
   --table-dirty-flag: #c97913;
   --editor-gutter-border: #f0f0f0;
   --editor-line-number: #a0a0a0;
-  --editor-active-line: #f6f8fa;
+  --editor-active-line: rgb(15 23 42 / 3.5%);
+  --editor-active-line-gutter: #f6f8fa;
+  --editor-selection: #b9dcff;
+  --editor-selection-unfocused: #dce6f0;
 }
 
 [data-theme="dark"] {
@@ -108,7 +111,10 @@
   --table-dirty-flag: #e4ae5d;
   --editor-gutter-border: #2b3934;
   --editor-line-number: #92a29c;
-  --editor-active-line: #26332e;
+  --editor-active-line: rgb(255 255 255 / 5%);
+  --editor-active-line-gutter: #26332e;
+  --editor-selection: #2a557c;
+  --editor-selection-unfocused: #2b3c37;
 }
 
 :root {
@@ -538,7 +544,12 @@ input[type="checkbox"] { margin: 0; accent-color: var(--accent); }
 .editor-host .cm-line { padding-inline: 7px; }
 .editor-host .cm-editor .cm-gutters { border-right: 1px solid var(--editor-gutter-border); background: var(--surface); color: var(--editor-line-number); font-size: 11px; }
 .editor-host .cm-gutterElement { line-height: 19.5px; }
-.editor-host .cm-editor :is(.cm-activeLine, .cm-activeLineGutter) { background: var(--editor-active-line); }
+.editor-host .cm-editor .cm-activeLine { background: var(--editor-active-line); }
+.editor-host .cm-editor .cm-activeLineGutter { background: var(--editor-active-line-gutter); }
+.editor-host .cm-editor:has(.cm-selectionBackground) .cm-activeLine { background: transparent; }
+.editor-host .cm-editor .cm-selectionBackground { background: var(--editor-selection-unfocused); }
+.editor-host .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground { background: var(--editor-selection); }
+.editor-host .cm-content ::selection { background: var(--editor-selection); }
 .sql-keyword { color: #0033b3; font-weight: 700; }
 .sql-string { color: #067d17; }
 .sql-number { color: #1750eb; }
